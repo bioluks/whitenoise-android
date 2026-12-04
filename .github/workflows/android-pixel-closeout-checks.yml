@@ -1,0 +1,152 @@
+name: Android refactor integration checks
+
+on:
+  push:
+    branches: [test/pixel-closeout-main-lint]
+    paths: [.github/workflows/android-pixel-closeout-checks.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    name: Refactor ${{ matrix.candidate.pr }} (${{ matrix.phase }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [playLint, productionZapstoreRelease, stagingZapstoreRelease]
+        candidate:
+          - pr: '4712'
+            sha: 142a3b91432c78969af649e41875fa02d2169155
+            tree: 7bd0e854c2665d16daebacf75f9ee981e63cfeb2
+          - pr: '4751'
+            sha: bb04ad2617339d0754401cac7db31237af82af5d
+            tree: a06125456b145d3fc8b1abc296bebc76208ac3b2
+    steps:
+      - name: Checkout exact integration
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: ${{ matrix.candidate.sha }}
+
+      - name: Verify integration revision and tree
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ matrix.candidate.sha }}
+          EXPECTED_TREE: ${{ matrix.candidate.tree }}
+        run: |
+          set -euo pipefail
+          actual_sha="$(git rev-parse HEAD)"
+          actual_tree="$(git rev-parse 'HEAD^{tree}')"
+          printf 'Integration revision %s, tree %s\n' "$actual_sha" "$actual_tree" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$actual_sha" = "$EXPECTED_SHA"
+          test "$actual_tree" = "$EXPECTED_TREE"
+
+      - name: Configure MarmotKit cache directory
+        shell: bash
+        run: printf 'WHITENOISE_MARMOTKIT_CACHE_DIR=%s\n' "$RUNNER_TEMP/marmotkit-cache" >> "$GITHUB_ENV"
+
+      # AGP 9.x / Gradle 9.4.1 require JDK 17.
+      - name: Set up JDK 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-read-only: true
+
+      - name: Read MarmotKit artifact pin
+        id: marmotkit
+        shell: bash
+        run: |
+          sha="$(awk -F= '$1 == "artifact-sha256" { print $2 }' app/src/main/marmotkit/MARMOT_VERSION)"
+          [[ "$sha" =~ ^[0-9a-f]{64}$ ]] || { echo "Invalid MarmotKit artifact SHA-256" >&2; exit 1; }
+          printf 'sha=%s\n' "$sha" >> "$GITHUB_OUTPUT"
+
+      - name: Restore MarmotKit artifact
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/marmotkit-cache
+          key: marmotkit-${{ runner.os }}-${{ steps.marmotkit.outputs.sha }}
+
+      - name: Run standard PR Play lint
+        if: matrix.phase == 'playLint'
+        run: ./gradlew :app:lintDevPlayDebug -Pwhitenoise.lintMainSourcesOnly=true --build-cache --profile --no-daemon --stacktrace
+
+      - name: Upload Play lint diagnostics
+        if: ${{ failure() && matrix.phase == 'playLint' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: play-lint-${{ matrix.candidate.pr }}
+          path: app/build/reports/
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 7
+
+      - name: Assemble shipping R8 APK for the DEX method budget
+        if: endsWith(matrix.phase, 'ZapstoreRelease')
+        env:
+          WHITENOISE_ALLOW_UNSIGNED_RELEASE: 'true'
+          WHITENOISE_AUDIT_RUNTIME_REQUIRED: 'true'
+          WHITENOISE_AUDIT_DATA_MODE: obfuscated_sensitive_data
+          SHIPPING_VARIANT: ${{ matrix.phase }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          task="${SHIPPING_VARIANT^}"
+          ./gradlew ":app:assemble$task" -x ":app:lintVital$task" \
+            -Pandroid.injected.build.abi=x86_64 \
+            --build-cache --profile --no-daemon --stacktrace
+
+      - name: Locate shipping R8 APK
+        id: shipping_apk
+        if: endsWith(matrix.phase, 'ZapstoreRelease')
+        env:
+          SHIPPING_VARIANT: ${{ matrix.phase }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          flavor="${SHIPPING_VARIANT%Release}"
+          mapfile -t matches < <(
+            for apk_dir in "app/build/outputs/apk/$flavor/release" "app/build/intermediates/apk/$flavor/release"; do
+              [[ -d "$apk_dir" ]] || continue
+              find "$apk_dir" -maxdepth 1 -type f -name '*x86_64*release*.apk'
+            done | sort
+          )
+          if [[ ${#matches[@]} -ne 1 ]]; then
+            printf 'Expected one x86_64 %s APK, found %d\n' "$SHIPPING_VARIANT" "${#matches[@]}" >&2
+            printf '%s\n' "${matches[@]}" >&2
+            exit 1
+          fi
+          printf 'path=%s\n' "${matches[0]}" >> "$GITHUB_OUTPUT"
+
+      # Never continue on error: a violation or an input error fails the required check.
+      - name: Enforce shipping post-R8 DEX method budget
+        if: endsWith(matrix.phase, 'ZapstoreRelease')
+        env:
+          DEX_BUDGET_APK_PATH: ${{ steps.shipping_apk.outputs.path }}
+          DEX_BUDGET_VARIANT: ${{ matrix.phase }}
+          DEX_BUDGET_SOURCE_SHA: ${{ matrix.candidate.sha }}
+        run: >-
+          python3 scripts/dex_method_budget.py
+          --apk "$DEX_BUDGET_APK_PATH"
+          --mapping "app/build/outputs/mapping/$DEX_BUDGET_VARIANT/mapping.txt"
+          --variant "$DEX_BUDGET_VARIANT"
+          --source-sha "$DEX_BUDGET_SOURCE_SHA"
+          --report-dir app/build/reports/dex-method-budget
+
+      - name: Upload shipping DEX method report
+        if: ${{ always() && endsWith(matrix.phase, 'ZapstoreRelease') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: dex-method-budget-${{ matrix.candidate.pr }}-${{ matrix.phase }}
+          path: app/build/reports/dex-method-budget/
+          if-no-files-found: ignore
+          # A re-run of this job replaces the previous attempt's artifact.
+          overwrite: true
+          retention-days: 7

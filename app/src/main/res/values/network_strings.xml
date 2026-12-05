@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="network_settings">Network Settings</string>
+    <string name="network_settings">Proxy Settings</string>
     <string name="network_settings_explanation">Route White Noise through Tor or another SOCKS5 proxy.</string>
     <string name="network_mode_preferred">Preferred</string>
     <string name="network_mode_required">Required</string>

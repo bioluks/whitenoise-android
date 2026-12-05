@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="network_settings">Réglages réseau</string>
+    <string name="network_settings">Réglages du proxy</string>
     <string name="network_settings_explanation">Faites passer White Noise par Tor ou un autre proxy SOCKS5.</string>
     <string name="network_mode_preferred">Préféré</string>
     <string name="network_mode_required">Obligatoire</string>

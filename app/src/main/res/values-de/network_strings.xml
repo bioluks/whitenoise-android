@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="network_settings">Netzwerkeinstellungen</string>
+    <string name="network_settings">Proxy-Einstellungen</string>
     <string name="network_settings_explanation">Leite White Noise über Tor oder einen anderen SOCKS5-Proxy.</string>
     <string name="network_mode_preferred">Bevorzugt</string>
     <string name="network_mode_required">Erforderlich</string>

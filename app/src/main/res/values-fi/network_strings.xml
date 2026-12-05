@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="network_settings">Verkkoasetukset</string>
+    <string name="network_settings">Välityspalvelimen asetukset</string>
     <string name="network_settings_explanation">Ohjaa White Noise Torin tai muun SOCKS5-välityspalvelimen kautta.</string>
     <string name="network_mode_preferred">Ensisijainen</string>
     <string name="network_mode_required">Pakollinen</string>

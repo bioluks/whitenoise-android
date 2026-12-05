@@ -191,7 +191,7 @@ internal fun WelcomeScreen(
                     modifier =
                         Modifier
                             .then(
-                                if (savedAccounts.isNotEmpty() || offlineErrorVisible || onOpenNetwork != null) {
+                                if (savedAccounts.isNotEmpty() || offlineErrorVisible) {
                                     Modifier.weight(1f, fill = false)
                                 } else {
                                     Modifier

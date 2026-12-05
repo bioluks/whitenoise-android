@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="network_settings">Ağ Ayarları</string>
+    <string name="network_settings">Proxy Ayarları</string>
     <string name="network_settings_explanation">White Noise\'u Tor veya başka bir SOCKS5 proxy üzerinden yönlendirin.</string>
     <string name="network_mode_preferred">Tercihli</string>
     <string name="network_mode_required">Zorunlu</string>

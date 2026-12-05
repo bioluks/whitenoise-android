@@ -1,6 +1,7 @@
 package dev.ipf.whitenoise.android.ui.onboarding
 
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -30,7 +31,12 @@ internal fun WelcomeNetworkAction(
     TextButton(
         onClick = onClick,
         enabled = enabled,
-        modifier = Modifier.testTag("onboarding.welcome.network").semantics { liveRegion = LiveRegionMode.Polite },
+        // A full 48 dp target, like Sign In and Sign Up above it.
+        modifier =
+            Modifier
+                .heightIn(min = 48.dp)
+                .testTag("onboarding.welcome.network")
+                .semantics { liveRegion = LiveRegionMode.Polite },
     ) {
         Text(stringResource(warning ?: R.string.network_settings))
     }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="network_settings">網路設定</string>
+    <string name="network_settings">代理設定</string>
     <string name="network_settings_explanation">透過 Tor 或其他 SOCKS5 代理轉送 White Noise 的流量。</string>
     <string name="network_mode_preferred">優先</string>
     <string name="network_mode_required">強制</string>

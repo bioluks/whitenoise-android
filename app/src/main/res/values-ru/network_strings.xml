@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="network_settings">Настройки сети</string>
+    <string name="network_settings">Настройки прокси</string>
     <string name="network_settings_explanation">Направляйте трафик White Noise через Tor или другой SOCKS5-прокси.</string>
     <string name="network_mode_preferred">Предпочтительно</string>
     <string name="network_mode_required">Обязательно</string>

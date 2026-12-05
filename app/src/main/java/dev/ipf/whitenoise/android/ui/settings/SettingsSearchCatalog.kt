@@ -7,18 +7,7 @@ import dev.ipf.whitenoise.android.ui.navigation.SettingsDetail
 @Suppress("LongMethod") // Declarative static UI metadata, kept in catalog order.
 internal fun settingsSearchCatalog(): List<SettingsSearchEntry> =
     buildList {
-        SettingsHomeRow.entries.forEach { row ->
-            add(
-                SettingsSearchEntry(
-                    id = "home.${row.name}",
-                    titleRes = row.titleRes,
-                    categoryRes = row.section.searchCategoryRes ?: R.string.settings,
-                    destination = row.detail,
-                    accountRequired = row.section == SettingsHomeSection.Profile,
-                ),
-            )
-        }
-        addAll(settingsHubDestinationEntries() + voiceNoteSettingsSearchEntries())
+        addAll(settingsHomeSearchEntries() + settingsHubDestinationEntries() + voiceNoteSettingsSearchEntries())
         add(
             SettingsSearchEntry(
                 "Appearance.action_color",
@@ -591,7 +580,7 @@ internal fun settingsSearchCatalog(): List<SettingsSearchEntry> =
                 accountRequired = true,
             ),
         )
-        addAll(settingsSearchAdditionalControls())
+        addAll(settingsSearchAdditionalControls() + networkSettingsSearchEntries())
     }
 
 internal fun hubEntry(

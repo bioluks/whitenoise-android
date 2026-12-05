@@ -1,5 +1,6 @@
 package dev.ipf.whitenoise.android.updates
 
+import dev.ipf.whitenoise.android.core.network.HostHttpClients
 import dev.ipf.whitenoise.android.core.nostr.NostrEvent
 import dev.ipf.whitenoise.android.core.nostr.NostrEventVerifier
 import dev.ipf.whitenoise.android.core.nostr.NostrRelayQueryClient
@@ -21,7 +22,10 @@ class ZapstoreReleaseClient internal constructor(
     private val publisherPubkey: String = ZAPSTORE_PUBLISHER_PUBKEY,
     private val verifyEvent: (NostrEvent) -> Boolean = NostrEventVerifier::verifies,
 ) {
-    constructor() : this(defaultHttpClient(), ZAPSTORE_RELAY, ZAPSTORE_PUBLISHER_PUBKEY)
+    constructor() : this(
+        WebSocket.Factory { request, listener -> defaultHttpClient().newWebSocket(request, listener) },
+        ZAPSTORE_RELAY,
+    )
 
     private val relayQueryClient = NostrRelayQueryClient(httpClient, maxConcurrentSockets = 1)
 
@@ -91,13 +95,17 @@ class ZapstoreReleaseClient internal constructor(
         private const val RELEASE_QUERY_LIMIT = 50
 
         /** Build the guarded transport used by production release discovery. */
-        internal fun defaultHttpClient(): OkHttpClient =
-            OkHttpClient
-                .Builder()
-                .limitNostrRelayMessages()
-                .readTimeout(0, TimeUnit.MILLISECONDS)
-                .connectTimeout(10, TimeUnit.SECONDS)
-                .build()
+        internal fun defaultHttpClient(): OkHttpClient = releaseClients.current()
+
+        private val releaseClients =
+            HostHttpClients {
+                OkHttpClient
+                    .Builder()
+                    .limitNostrRelayMessages()
+                    .followRedirects(false)
+                    .readTimeout(0, TimeUnit.MILLISECONDS)
+                    .connectTimeout(10, TimeUnit.SECONDS)
+            }
     }
 }
 

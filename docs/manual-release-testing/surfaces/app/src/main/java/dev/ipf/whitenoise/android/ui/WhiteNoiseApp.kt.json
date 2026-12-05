@@ -43,14 +43,10 @@
     ],
     "source_coverage": [
       {
-        "surface": "Imported-account setup: R.string.white_noise_couldnt_start",
+        "surface": "Startup failure route from app bootstrap",
         "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/WhiteNoiseApp.kt",
-        "anchor": "R.string.white_noise_couldnt_start",
-        "test_ids": [
-          "ONB-013",
-          "ONB-019",
-          "ONB-021"
-        ]
+        "anchor": "StartupFailureRoute(appState, phase)",
+        "test_ids": ["INT-004", "ONB-033"]
       },
       {
         "surface": "source:app/src/main/java/dev/ipf/whitenoise/android/ui/WhiteNoiseApp.kt",

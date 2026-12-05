@@ -1,7 +1,6 @@
 package dev.ipf.whitenoise.android.ui.onboarding
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -9,13 +8,11 @@ import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -24,18 +21,17 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import dev.ipf.whitenoise.android.R
 import dev.ipf.whitenoise.android.ui.common.ScaffoldTopBarWithNoticeSlot
 import dev.ipf.whitenoise.android.ui.common.WhiteNoiseButton
@@ -45,6 +41,7 @@ import dev.ipf.whitenoise.android.ui.common.WhiteNoiseTopBar
 import dev.ipf.whitenoise.android.ui.common.nativePageBody
 import dev.ipf.whitenoise.android.ui.common.whiteNoiseVerticalScroll
 import dev.ipf.whitenoise.android.ui.onboarding.remotesigner.RemoteSignerEntry
+import dev.ipf.whitenoise.android.ui.settings.NetworkSettingsScreen
 import dev.ipf.whitenoise.android.ui.settings.SettingsNativeViewport
 import dev.ipf.whitenoise.android.ui.settings.rememberSettingsNativeSurface
 import dev.ipf.whitenoise.android.ui.theme.WhiteNoiseSpacing
@@ -83,6 +80,11 @@ internal fun OnboardingContent(
 ) {
     var signingIn by signingInState
     val busy = creatingIdentity || signingInBusy || loggingInWithAmber || reactivatingAccountLabel != null
+    var networkOpen by rememberSaveable { mutableStateOf(false) }
+    if (networkOpen) {
+        NetworkSettingsScreen(onBack = { networkOpen = false }, allowInitialOffSave = true)
+        return
+    }
     if (signingIn) {
         SignInContent(
             identity = identity,
@@ -124,6 +126,7 @@ internal fun OnboardingContent(
             onRecoverSavedAccount = onRecoverSavedAccount,
             offlineErrorVisible = offlineErrorVisible,
             onOfflineRetry = onOfflineRetry,
+            onOpenNetwork = { networkOpen = true },
         )
     }
 }
@@ -143,6 +146,7 @@ internal fun WelcomeScreen(
     offlineErrorVisible: Boolean,
     onOfflineRetry: () -> Unit,
     onBack: (() -> Unit)? = null,
+    onOpenNetwork: (() -> Unit)? = null,
 ) {
     val contentWindowInsets = WindowInsets.systemBars.union(WindowInsets.displayCutout)
     Scaffold(
@@ -166,22 +170,7 @@ internal fun WelcomeScreen(
                 .consumeWindowInsets(contentPadding),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            BoxWithConstraints(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
-                val availableHeight = (maxHeight - WhiteNoiseSpacing.CompactScreenMargin * 2).coerceAtLeast(0.dp)
-                val markWidth =
-                    minOf(
-                        maxWidth.coerceAtMost(OnboardingMaxContentWidth) * 0.5f,
-                        availableHeight * WELCOME_MARK_ASPECT_RATIO,
-                    )
-                Icon(
-                    painterResource(R.drawable.ic_white_noise_mark),
-                    stringResource(R.string.app_name),
-                    modifier =
-                        Modifier
-                            .size(markWidth, markWidth / WELCOME_MARK_ASPECT_RATIO)
-                            .testTag("onboarding.welcome.mark"),
-                )
-            }
+            WelcomeMark(Modifier.fillMaxWidth().weight(1f))
             SettingsNativeViewport { viewport ->
                 // Match the shared buttons' native default shape and actual enabled/loading borders.
                 val signInBorder = ButtonDefaults.outlinedButtonBorder(!busy)
@@ -202,7 +191,7 @@ internal fun WelcomeScreen(
                     modifier =
                         Modifier
                             .then(
-                                if (savedAccounts.isNotEmpty() || offlineErrorVisible) {
+                                if (savedAccounts.isNotEmpty() || offlineErrorVisible || onOpenNetwork != null) {
                                     Modifier.weight(1f, fill = false)
                                 } else {
                                     Modifier
@@ -238,6 +227,7 @@ internal fun WelcomeScreen(
                         loadingLabel = stringResource(R.string.creating_identity_title),
                         modifier = Modifier.fillMaxWidth().then(signUpContour).testTag("onboarding.welcome.sign_up"),
                     ) { Text(stringResource(R.string.onboarding_sign_up)) }
+                    onOpenNetwork?.let { WelcomeNetworkAction(enabled = !busy, onClick = it) }
                 }
             }
         }
@@ -259,5 +249,3 @@ internal fun OnboardingOfflineNotice(
         TextButton(onClick = onRetry, modifier = Modifier.align(Alignment.End)) { Text(stringResource(R.string.retry)) }
     }
 }
-
-private const val WELCOME_MARK_ASPECT_RATIO = 598f / 460f

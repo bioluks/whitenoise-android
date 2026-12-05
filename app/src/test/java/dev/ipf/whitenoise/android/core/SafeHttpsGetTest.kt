@@ -213,6 +213,26 @@ class SafeHttpsGetTest {
     }
 
     @Test
+    fun directRequestNeverResolvesAnOnionRedirect() {
+        val result =
+            SafeHttpsGet.get(
+                url = "https://example.test/path",
+                maxBodyBytes = 32,
+                connectTimeoutMillis = 1_000,
+                readTimeoutMillis = 1_000,
+                dependencies =
+                    dependencies(
+                        resolve = { host ->
+                            assertEquals("example.test", host)
+                            PUBLIC_ADDRESSES
+                        },
+                        open = { fakeConnection(it.parsed, responseCode = 302, location = "https://sample.OnIoN./path") },
+                    ),
+            )
+        assertNull(result)
+    }
+
+    @Test
     fun getRejectsMixedPublicAndPrivateDnsAnswersWithoutConnecting() {
         var opened = false
 

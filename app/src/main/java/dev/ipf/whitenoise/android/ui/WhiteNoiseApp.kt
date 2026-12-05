@@ -39,13 +39,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.core.app.ActivityCompat
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import dev.ipf.whitenoise.android.R
 import dev.ipf.whitenoise.android.audio.ConversationDictationState
 import dev.ipf.whitenoise.android.core.PersonalInviteLink
-import dev.ipf.whitenoise.android.diagnostics.StartupDiagnostics
-import dev.ipf.whitenoise.android.diagnostics.shareStartupDiagnostics
 import dev.ipf.whitenoise.android.notifications.InboundRouteGenerations
 import dev.ipf.whitenoise.android.notifications.NotificationTarget
 import dev.ipf.whitenoise.android.share.ShareRequest
@@ -65,7 +61,6 @@ import dev.ipf.whitenoise.android.ui.common.LoadingScreen
 import dev.ipf.whitenoise.android.ui.common.LocalExplanationHost
 import dev.ipf.whitenoise.android.ui.common.LocalTopNoticeHost
 import dev.ipf.whitenoise.android.ui.common.RootToastSnackbarEffect
-import dev.ipf.whitenoise.android.ui.common.StartupFailureScreen
 import dev.ipf.whitenoise.android.ui.common.StartupLoadingScreen
 import dev.ipf.whitenoise.android.ui.common.StartupLocalProjectionScreen
 import dev.ipf.whitenoise.android.ui.common.TopNoticeHost
@@ -206,7 +201,6 @@ internal fun WhiteNoiseApp(
         }
     val transientNotice = appState.transientNotice
     val context = LocalContext.current
-    val lifecycleOwner = LocalLifecycleOwner.current
     val shareImport =
         dev.ipf.whitenoise.android.share.rememberInboundShareImport(
             context,
@@ -680,28 +674,7 @@ internal fun WhiteNoiseApp(
                                         surface = WarmResumeRenderedSurface.Error,
                                     ) {
                                         WarmResumeUsefulSurface {
-                                            StartupFailureScreen(
-                                                title = stringResource(R.string.white_noise_couldnt_start),
-                                                error = phase.error,
-                                                onShareDiagnostics =
-                                                    if (StartupDiagnostics.enabled) {
-                                                        {
-                                                            scope.launch {
-                                                                shareStartupDiagnostics(context) {
-                                                                    val resumed =
-                                                                        lifecycleOwner.lifecycle.currentState
-                                                                            .isAtLeast(Lifecycle.State.RESUMED)
-                                                                    resumed &&
-                                                                        appState.phase == phase &&
-                                                                        !appState.appLock.screenVisible
-                                                                }
-                                                            }
-                                                        }
-                                                    } else {
-                                                        null
-                                                    },
-                                                onRetry = { scope.launch { appState.retryBootstrap() } },
-                                            )
+                                            StartupFailureRoute(appState, phase) { scope.launch { appState.retryBootstrap() } }
                                         }
                                     }
                             }

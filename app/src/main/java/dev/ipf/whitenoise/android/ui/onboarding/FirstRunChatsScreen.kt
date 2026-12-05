@@ -55,10 +55,11 @@ import dev.ipf.whitenoise.android.ui.common.WhiteNoiseOutlinedButton
 import dev.ipf.whitenoise.android.ui.common.WhiteNoiseScaffold
 import dev.ipf.whitenoise.android.ui.common.WhiteNoiseTextField
 import dev.ipf.whitenoise.android.ui.common.whiteNoiseVerticalScroll
+import dev.ipf.whitenoise.android.ui.settings.NetworkSettingsScreen
 import dev.ipf.whitenoise.android.ui.theme.WhiteNoiseSizes
 import dev.ipf.whitenoise.android.ui.theme.WhiteNoiseSpacing
 
-private enum class FirstRunPage { Chats, Find, SignIn }
+private enum class FirstRunPage { Chats, Find, SignIn, Network }
 
 /** The choices on the first-run page, in reading order. */
 internal enum class FirstRunAction(
@@ -70,6 +71,7 @@ internal enum class FirstRunAction(
     Team(R.string.first_run_say_hi_team, R.drawable.ic_settings_chat_bubble_outline),
     SignIn(R.string.first_run_sign_in_existing, null),
     Retry(R.string.retry, R.drawable.ic_refresh),
+    Network(R.string.network_settings, null),
 }
 
 /**
@@ -117,6 +119,7 @@ internal fun FirstRunChatsScreen(
                     FirstRunAction.Team -> commit(WelcomeAction.Support)
                     FirstRunAction.SignIn -> if (!setup.connecting) page = FirstRunPage.SignIn
                     FirstRunAction.Retry -> appState.startFirstRunSetup()
+                    FirstRunAction.Network -> if (!setup.connecting) page = FirstRunPage.Network
                 }
             }
         FirstRunPage.Find ->
@@ -127,6 +130,7 @@ internal fun FirstRunChatsScreen(
                 onSearchByName = { commit(WelcomeAction.Search) },
             )
         FirstRunPage.SignIn -> OnboardingScreen(appState, onBackFromSignIn = { page = FirstRunPage.Chats })
+        FirstRunPage.Network -> NetworkSettingsScreen(onBack = { page = FirstRunPage.Chats }, allowInitialOffSave = true)
     }
 }
 
@@ -243,6 +247,7 @@ private fun FirstRunButton(
     }
     when (action) {
         FirstRunAction.Find, FirstRunAction.Retry -> WhiteNoiseButton({ onAction(action) }, modifier) { label() }
+        FirstRunAction.Network -> WelcomeNetworkAction { onAction(action) }
         FirstRunAction.SignIn -> TextButton({ onAction(action) }, modifier) { label() }
         else -> WhiteNoiseOutlinedButton({ onAction(action) }, modifier) { label() }
     }
@@ -306,6 +311,7 @@ private fun FirstRunRenameDialog(
     )
 }
 
-private val ReadyActions = listOf(FirstRunAction.Find, FirstRunAction.Share, FirstRunAction.Team, FirstRunAction.SignIn)
-private val FailedActions = listOf(FirstRunAction.Retry, FirstRunAction.SignIn)
+private val ReadyActions =
+    listOf(FirstRunAction.Find, FirstRunAction.Share, FirstRunAction.Team, FirstRunAction.SignIn, FirstRunAction.Network)
+private val FailedActions = listOf(FirstRunAction.Retry, FirstRunAction.SignIn, FirstRunAction.Network)
 private val FIRST_RUN_AVATAR_SIZE = 88.dp

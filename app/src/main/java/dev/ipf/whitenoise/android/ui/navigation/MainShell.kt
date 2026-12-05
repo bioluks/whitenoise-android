@@ -5,8 +5,6 @@ package dev.ipf.whitenoise.android.ui.navigation
 import android.animation.ValueAnimator
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -27,7 +25,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -83,7 +80,6 @@ import dev.ipf.whitenoise.android.ui.conversation.canonicalMessageId
 import dev.ipf.whitenoise.android.ui.conversation.conversationScrollKey
 import dev.ipf.whitenoise.android.ui.conversation.hasVisibleComposer
 import dev.ipf.whitenoise.android.ui.conversation.media.attachmentInstallerHandoffEffect
-import dev.ipf.whitenoise.android.ui.conversation.messages.ForwardOperationStatusHost
 import dev.ipf.whitenoise.android.ui.conversation.rememberConversationSurfaceState
 import dev.ipf.whitenoise.android.ui.devices.SignInDevicesRouteEffect
 import dev.ipf.whitenoise.android.ui.group.LocalChatDetailsSubScreens
@@ -1424,7 +1420,6 @@ internal fun MainShell(
             )
         }
     }
-    val forwardOperationVisible by appState.forwarding.visible.collectAsState(initial = false)
     val playbackVisible = appState.observePlaybackTransportVisible()
     // The open or closing conversation beside the list owns the one player bar.
     val conversationBesideList = twoPane && (selectedChat != null || accountOwnedExitingConversationContent != null)
@@ -1438,26 +1433,20 @@ internal fun MainShell(
             navAccountStable
     val visibleGroup = selectedChat?.group?.groupIdHex.takeIf { dictationComposerRoute.composerVisible }
     val voiceCapsule = persistentVoiceRecorder(appState, visibleGroup, navAccountStable)
+    val onOpenNetwork: (() -> Unit)? =
+        if (shellStateHolder.sectionState.settingsDetailName == SettingsDetail.Network.name) {
+            null
+        } else {
+            { shellNav(ShellNavEvent.OpenSettings(SettingsDetail.Network)) }
+        }
+    val topStrips = mainShellTopStrips(appState, voiceCapsule, playbackInShell, guardedPlaybackSourceOpen, onOpenNetwork)
     MainShellNoticeLayout(
         notice = appState.transientNotice,
         dictationController = appState.conversationDictation,
         dictationComposerRoute = dictationComposerRoute,
         appLockScreenVisible = appState.appLock.screenVisible,
-        persistentTopContent = {
-            ForwardOperationStatusHost(appState)
-            if (voiceCapsule != null) {
-                PersistentVoiceCapture(voiceCapsule, padStatusBars = !forwardOperationVisible)
-            }
-            if (playbackInShell) {
-                Box(if (forwardOperationVisible || voiceCapsule != null) Modifier else Modifier.statusBarsPadding()) {
-                    dev.ipf.whitenoise.android.ui.conversation.PlaybackTransportBar(
-                        appState,
-                        onBodyClick = guardedPlaybackSourceOpen,
-                    )
-                }
-            }
-        },
-        persistentTopContentConsumesStatusBars = forwardOperationVisible || playbackInShell || voiceCapsule != null,
+        persistentTopContent = topStrips.content,
+        persistentTopContentConsumesStatusBars = topStrips.consumesStatusBars,
         playbackHost = shellPlaybackHost,
         handoffOwner = appState.activeAccountRef to appState.runtimeGeneration,
         handoffDestination =

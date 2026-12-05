@@ -27,6 +27,12 @@
     ],
     "source_coverage": [
       {
+        "surface": "Network warning opens Network Settings in the shell",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/navigation/MainShell.kt",
+        "anchor": "ShellNavEvent.OpenSettings(SettingsDetail.Network)",
+        "test_ids": ["ONB-033"]
+      },
+      {
         "surface": "Share destination storage recovery",
         "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/navigation/MainShell.kt",
         "anchor": "R.string.share_import_storage",

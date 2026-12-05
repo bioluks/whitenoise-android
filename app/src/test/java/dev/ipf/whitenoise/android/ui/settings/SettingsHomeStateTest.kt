@@ -103,6 +103,7 @@ class SettingsHomeStateTest {
                             SettingsHomeRow.VoiceLanguage,
                             SettingsHomeRow.PrivacySecurity,
                             SettingsHomeRow.DataUsage,
+                            SettingsHomeRow.Network,
                         ),
                 ),
                 SettingsHomeGroup(

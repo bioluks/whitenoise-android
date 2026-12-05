@@ -1076,6 +1076,13 @@
       }
     ],
     "composable_surfaces": [],
-    "source_coverage": []
+    "source_coverage": [
+      {
+        "surface": "Network controls in Settings search",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/SettingsSearchCatalog.kt",
+        "anchor": "networkSettingsSearchEntries()",
+        "test_ids": ["ONB-033", "SET-042"]
+      }
+    ]
   }
 }

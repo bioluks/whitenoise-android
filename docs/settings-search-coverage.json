@@ -19,10 +19,60 @@
         {
           "declaration": "\"switch_profile\"",
           "represented_by": "Home.switch_profile"
-        },
+        }
+      ]
+    },
+    "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/SettingsHomeSectionContent.kt": {
+      "controls": [
         {
           "declaration": "entry.name",
           "represented_by": "home.Appearance"
+        }
+      ]
+    },
+    "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsForm.kt": {
+      "controls": [
+        {
+          "declaration": "\"mode\"",
+          "represented_by": "Network.mode"
+        },
+        {
+          "declaration": "\"preset\"",
+          "represented_by": "Network.preset"
+        },
+        {
+          "declaration": "\"isolation\"",
+          "represented_by": "Network.isolation"
+        },
+        {
+          "declaration": "\"previews\"",
+          "represented_by": "Network.previews"
+        }
+      ]
+    },
+    "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkProxyFields.kt": {
+      "controls": [],
+      "non_row_controls": [
+        {
+          "anchor": "SettingsSearchRowReveal(\"endpoint\"",
+          "represented_by": "Network.endpoint"
+        },
+        {
+          "anchor": "SettingsSearchRowReveal(\"username\"",
+          "represented_by": "Network.username"
+        },
+        {
+          "anchor": "SettingsSearchRowReveal(\"password\"",
+          "represented_by": "Network.password"
+        }
+      ]
+    },
+    "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkTestControl.kt": {
+      "controls": [],
+      "non_row_controls": [
+        {
+          "anchor": "SettingsSearchRowReveal(\"test\"",
+          "represented_by": "Network.test"
         }
       ]
     },
@@ -962,6 +1012,9 @@
     "Data": {
       "catalog_id": "home.DataUsage"
     },
+    "Network": {
+      "catalog_id": "home.Network"
+    },
     "ManageStorage": {
       "catalog_id": "Data.manage_storage"
     },
@@ -1113,6 +1166,7 @@
     "navigation": "Back and search affordances are navigation, not searchable settings.",
     "transactions": "Picker Save/reset/preview, dialogs, confirmations, relay editor submit/roles are transient flows represented by their existing owner control.",
     "private_entities": "Per-folder/package/identity actions and profile/QR/prompt values are dynamic or private; never indexed.",
+    "network values": "Proxy addresses, usernames, passwords, live route status and test results are never indexed. Presets and mode choices are represented by their respective pickers.",
     "recovery": "Error-only retries and dismissal actions are transient recovery controls."
   }
 }

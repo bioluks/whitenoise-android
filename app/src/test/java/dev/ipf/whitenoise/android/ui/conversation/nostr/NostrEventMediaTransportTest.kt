@@ -1,6 +1,5 @@
 package dev.ipf.whitenoise.android.ui.conversation.nostr
 
-import okhttp3.Dns
 import okhttp3.MediaType
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
@@ -10,14 +9,9 @@ import okhttp3.ResponseBody
 import okhttp3.ResponseBody.Companion.toResponseBody
 import okio.Buffer
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
-import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.IOException
-import java.net.InetAddress
-import java.net.Proxy
-import java.net.UnknownHostException
 
 class NostrEventMediaTransportTest {
     @Test
@@ -52,42 +46,6 @@ class NostrEventMediaTransportTest {
         val chain = FakeChain(emptyList(), "https://127.0.0.1/video")
         assertThrows(IOException::class.java) { chain.execute() }
         assertEquals(0, chain.requests.size)
-    }
-
-    @Test
-    fun playerClientUsesExplicitRedirectsPublicDnsAndNoProxy() {
-        assertEquals(Proxy.NO_PROXY, nostrMediaHttpClient.proxy)
-        assertFalse(nostrMediaHttpClient.followRedirects)
-        assertFalse(nostrMediaHttpClient.followSslRedirects)
-        assertTrue(nostrMediaHttpClient.dns is PublicMediaDns)
-        assertEquals(0, nostrMediaHttpClient.callTimeoutMillis)
-        assertEquals(30_000, nostrMediaHttpClient.readTimeoutMillis)
-    }
-
-    @Test
-    fun dnsRejectsPrivateLoopbackAndMixedAnswers() {
-        val public = address(8, 8, 8, 8)
-        val private = address(10, 0, 0, 1)
-        val loopback = address(127, 0, 0, 1)
-        listOf(emptyList(), listOf(private), listOf(loopback), listOf(public, private)).forEach { answers ->
-            val dns = PublicMediaDns(Dns { answers })
-            assertThrows(UnknownHostException::class.java) { dns.lookup("media.example") }
-        }
-        assertEquals(listOf(public), PublicMediaDns(Dns { listOf(public) }).lookup("media.example"))
-    }
-
-    @Test
-    fun privateHostnameIsRejectedBeforeDnsLookup() {
-        var calls = 0
-        val dns =
-            PublicMediaDns(
-                Dns {
-                    calls++
-                    listOf(address(8, 8, 8, 8))
-                },
-            )
-        assertThrows(UnknownHostException::class.java) { dns.lookup("localhost") }
-        assertEquals(0, calls)
     }
 
     @Test
@@ -132,8 +90,6 @@ class NostrEventMediaTransportTest {
             }
         }
     }
-
-    private fun address(vararg bytes: Int): InetAddress = InetAddress.getByAddress(bytes.map(Int::toByte).toByteArray())
 }
 
 /** Exercises the real OkHttp application chain; the scripted final interceptor never dials. */

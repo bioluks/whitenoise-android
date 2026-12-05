@@ -1,0 +1,65 @@
+{
+  "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsState.kt",
+  "legacy_sha256": "355dccf5b36f7d464c28d3527e85afd135ca2b82c1bfe550f8e3716587d06bb8",
+  "categories": {
+    "settings_controls": [
+      {
+        "surface": "R.string.network_settings_saved",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsState.kt",
+        "anchor": "R.string.network_settings_saved",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_settings_invalid",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsState.kt",
+        "anchor": "R.string.network_settings_invalid",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_settings_save_failed",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsState.kt",
+        "anchor": "R.string.network_settings_save_failed",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_test_failed",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsState.kt",
+        "anchor": "R.string.network_test_failed",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_preset_orbot",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsState.kt",
+        "anchor": "R.string.network_preset_orbot",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_preset_tor_browser",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsState.kt",
+        "anchor": "R.string.network_preset_tor_browser",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_preset_custom",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsState.kt",
+        "anchor": "R.string.network_preset_custom",
+        "test_ids": [
+          "ONB-033"
+        ]
+      }
+    ]
+  },
+  "discovery_exceptions": []
+}

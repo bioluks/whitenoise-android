@@ -1,23 +1,22 @@
 package dev.ipf.whitenoise.android.updates
 
-import dev.ipf.whitenoise.android.core.HostSafety
+import dev.ipf.whitenoise.android.core.network.HostHttpClients
+import dev.ipf.whitenoise.android.core.network.requirePublicHttps
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
-import okhttp3.Dns
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.Response
 import java.io.File
 import java.io.IOException
-import java.net.InetAddress
-import java.net.UnknownHostException
 import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
 import kotlin.coroutines.coroutineContext
 
 class AppSelfUpdateDownloader(
-    private val httpClient: OkHttpClient = defaultHttpClient(),
+    private val httpClient: OkHttpClient? = null,
 ) {
     /** Streams and hashes the bounded asset, then announces the real comparison before publishing the final file. */
     suspend fun downloadVerifiedApk(
@@ -34,7 +33,7 @@ class AppSelfUpdateDownloader(
                 requireApkLengthWithinLimit(asset.sizeBytes, "published asset")
                 val maximumDownloadBytes = asset.sizeBytes ?: MAX_APK_BYTES
                 val request = Request.Builder().url(asset.downloadUrl).build()
-                httpClient.newCall(request).execute().use { response ->
+                (httpClient ?: defaultHttpClient()).newCall(request).execute().use { response ->
                     if (!response.isSuccessful) {
                         throw IOException("HTTP ${response.code}")
                     }
@@ -138,31 +137,38 @@ class AppSelfUpdateDownloader(
             return downloaded + nextChunkBytes
         }
 
-        // Reject any host that resolves to a private/loopback/link-local address
-        // before a byte is fetched — defence in depth, even though the download
-        // URL is publisher-signed. Catches both literal-private hosts and
-        // public names that resolve inward (DNS rebinding). Tests inject their
-        // own client, so their loopback mock server is unaffected.
-        private val ssrfSafeDns =
-            object : Dns {
-                override fun lookup(hostname: String): List<InetAddress> {
-                    val addresses = Dns.SYSTEM.lookup(hostname)
-                    if (addresses.any(HostSafety::isPrivateOrLoopbackAddress)) {
-                        throw UnknownHostException("Refusing private/loopback host: $hostname")
-                    }
-                    return addresses
-                }
+        /** Follow only audited HTTPS redirects, with the same route pinned across every hop. */
+        internal fun defaultHttpClient(): OkHttpClient = downloadClients.current()
+
+        private val downloadClients =
+            HostHttpClients {
+                OkHttpClient
+                    .Builder()
+                    .followRedirects(false)
+                    .followSslRedirects(false)
+                    .addInterceptor { chain -> followApkRedirects(chain.request(), chain::proceed) }
+                    .connectTimeout(CONNECT_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+                    .readTimeout(READ_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+                    .callTimeout(CALL_TIMEOUT_MINUTES, TimeUnit.MINUTES)
             }
 
-        /** Require safe DNS, bounded waits and no HTTPS downgrade through redirects. */
-        internal fun defaultHttpClient(): OkHttpClient =
-            OkHttpClient
-                .Builder()
-                .followSslRedirects(false)
-                .dns(ssrfSafeDns)
-                .connectTimeout(CONNECT_TIMEOUT_SECONDS, TimeUnit.SECONDS)
-                .readTimeout(READ_TIMEOUT_SECONDS, TimeUnit.SECONDS)
-                .callTimeout(CALL_TIMEOUT_MINUTES, TimeUnit.MINUTES)
-                .build()
+        private fun followApkRedirects(
+            initial: Request,
+            send: (Request) -> Response,
+        ): Response {
+            var request = initial
+            var redirects = 0
+            while (true) {
+                requirePublicHttps(request.url)
+                val response = send(request)
+                if (!response.isRedirect) return response
+                val target = response.header("Location")?.let(request.url::resolve)
+                response.close()
+                if (redirects++ >= MAX_REDIRECTS || target == null) throw IOException("Unsafe APK redirect")
+                request = request.newBuilder().url(target).build()
+            }
+        }
+
+        private const val MAX_REDIRECTS = 5
     }
 }

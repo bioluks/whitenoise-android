@@ -7,6 +7,7 @@ import dev.ipf.marmotkit.Marmot
 import dev.ipf.marmotkit.MarmotAndroid
 import dev.ipf.marmotkit.MarmotOptions
 import dev.ipf.marmotkit.marmotDeploymentWhiteNoise
+import dev.ipf.whitenoise.android.core.network.NetworkPolicyStore
 import dev.ipf.whitenoise.android.diagnostics.StartupDiagnosticStage
 import dev.ipf.whitenoise.android.diagnostics.StartupDiagnostics
 import kotlinx.coroutines.sync.Mutex
@@ -28,6 +29,7 @@ class MarmotClient(
     init {
         StartupDiagnostics.measure(StartupDiagnosticStage.NATIVE_INITIALIZE) {
             MarmotAndroid.initialize(context.applicationContext)
+            NetworkPolicyStore(context).installIfNeeded()
         }
     }
 

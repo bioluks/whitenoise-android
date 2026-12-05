@@ -63,14 +63,6 @@
         ]
       },
       {
-        "surface": "SettingsHubSection",
-        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/SettingsScreen.kt",
-        "anchor": "fun SettingsHubSection(",
-        "test_ids": [
-          "SET-001"
-        ]
-      },
-      {
         "surface": "SettingsProfileHeader",
         "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/SettingsScreen.kt",
         "anchor": "fun SettingsProfileHeader(",
@@ -170,12 +162,10 @@
         ]
       },
       {
+        "surface": "Open Network from signed-in Settings",
         "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/SettingsScreen.kt",
-        "surface": "Holding a Settings home row explains it",
-        "anchor": "explanation = stringResource(entry.explanationRes)",
-        "test_ids": [
-          "CON-048"
-        ]
+        "anchor": "SettingsDetail.Network -> NetworkSettingsScreen(",
+        "test_ids": ["ONB-033"]
       }
     ],
     "source_coverage": [

@@ -1,0 +1,108 @@
+{
+  "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsSearch.kt",
+  "legacy_sha256": "355dccf5b36f7d464c28d3527e85afd135ca2b82c1bfe550f8e3716587d06bb8",
+  "categories": {
+    "settings_controls": [
+      {
+        "surface": "R.string.network_proxy_mode",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsSearch.kt",
+        "anchor": "R.string.network_proxy_mode",
+        "test_ids": [
+          "ONB-033",
+          "SET-042"
+        ]
+      },
+      {
+        "surface": "R.string.network_settings_explanation",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsSearch.kt",
+        "anchor": "R.string.network_settings_explanation",
+        "test_ids": [
+          "ONB-033",
+          "SET-042"
+        ]
+      },
+      {
+        "surface": "R.string.network_proxy_preset",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsSearch.kt",
+        "anchor": "R.string.network_proxy_preset",
+        "test_ids": [
+          "ONB-033",
+          "SET-042"
+        ]
+      },
+      {
+        "surface": "R.string.network_preset_orbot",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsSearch.kt",
+        "anchor": "R.string.network_preset_orbot",
+        "test_ids": [
+          "ONB-033",
+          "SET-042"
+        ]
+      },
+      {
+        "surface": "R.string.network_proxy_endpoint",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsSearch.kt",
+        "anchor": "R.string.network_proxy_endpoint",
+        "test_ids": [
+          "ONB-033",
+          "SET-042"
+        ]
+      },
+      {
+        "surface": "R.string.network_isolation",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsSearch.kt",
+        "anchor": "R.string.network_isolation",
+        "test_ids": [
+          "ONB-033",
+          "SET-042"
+        ]
+      },
+      {
+        "surface": "R.string.network_proxy_username",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsSearch.kt",
+        "anchor": "R.string.network_proxy_username",
+        "test_ids": [
+          "ONB-033",
+          "SET-042"
+        ]
+      },
+      {
+        "surface": "R.string.password",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsSearch.kt",
+        "anchor": "R.string.password",
+        "test_ids": [
+          "ONB-033",
+          "SET-042"
+        ]
+      },
+      {
+        "surface": "R.string.network_test",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsSearch.kt",
+        "anchor": "R.string.network_test",
+        "test_ids": [
+          "ONB-033",
+          "SET-042"
+        ]
+      },
+      {
+        "surface": "R.string.notification_show_previews",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsSearch.kt",
+        "anchor": "R.string.notification_show_previews",
+        "test_ids": [
+          "ONB-033",
+          "SET-042"
+        ]
+      },
+      {
+        "surface": "R.string.network_settings",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsSearch.kt",
+        "anchor": "R.string.network_settings",
+        "test_ids": [
+          "ONB-033",
+          "SET-042"
+        ]
+      }
+    ]
+  },
+  "discovery_exceptions": []
+}

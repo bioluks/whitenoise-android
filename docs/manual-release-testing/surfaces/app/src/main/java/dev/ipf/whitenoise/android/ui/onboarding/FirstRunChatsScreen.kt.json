@@ -54,6 +54,12 @@
     ],
     "source_coverage": [
       {
+        "surface": "Open Network during first-run Chats setup",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/onboarding/FirstRunChatsScreen.kt",
+        "anchor": "R.string.network_settings",
+        "test_ids": ["ONB-033"]
+      },
+      {
         "surface": "First-run name dialog Cancel",
         "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/onboarding/FirstRunChatsScreen.kt",
         "anchor": "R.string.cancel",

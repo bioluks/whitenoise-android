@@ -53,6 +53,7 @@ internal fun StartupFailureScreen(
     title: String,
     error: ErrorPresentation,
     onShareDiagnostics: (() -> Unit)? = null,
+    onOpenNetwork: (() -> Unit)? = null,
     onRetry: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -76,6 +77,9 @@ internal fun StartupFailureScreen(
                     testTag = STARTUP_COPY_TEST_TAG,
                 ),
             footer = {
+                if (onOpenNetwork != null) {
+                    TextButton(onClick = onOpenNetwork) { Text(stringResource(R.string.network_settings)) }
+                }
                 if (onShareDiagnostics != null) {
                     Text(
                         stringResource(R.string.startup_diagnostics_share_notice),

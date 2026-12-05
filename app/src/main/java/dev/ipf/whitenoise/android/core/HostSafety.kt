@@ -310,7 +310,7 @@ object HostSafety {
         return expandIpv6("$prefix:${high.toString(16)}:${low.toString(16)}")
     }
 
-    private fun canonicalizeHostLiteral(host: String): String {
+    internal fun canonicalizeHostLiteral(host: String): String {
         if (host.contains(':')) return host
         val normalized =
             Normalizer

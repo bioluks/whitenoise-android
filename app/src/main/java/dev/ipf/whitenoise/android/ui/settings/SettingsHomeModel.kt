@@ -103,6 +103,14 @@ internal enum class SettingsHomeRow(
         SettingsHomeSection.AppPreferences,
         R.string.explanation_settings_data_usage,
     ),
+    Network(
+        R.string.network_settings,
+        R.drawable.ic_settings_cell_tower,
+        "network",
+        SettingsDetail.Network,
+        SettingsHomeSection.AppPreferences,
+        R.string.network_settings_explanation,
+    ),
     AiAgents(
         R.string.ai_agents,
         R.drawable.ic_ai_agents,
@@ -294,6 +302,7 @@ internal fun settingsDetailParent(detail: SettingsDetail): SettingsDetail? =
         SettingsDetail.Notifications,
         SettingsDetail.DevicePrivacy,
         SettingsDetail.Data,
+        SettingsDetail.Network,
         SettingsDetail.AiAgents,
         -> null
         SettingsDetail.HistoryBackups,

@@ -1,0 +1,163 @@
+{
+  "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsForm.kt",
+  "legacy_sha256": "355dccf5b36f7d464c28d3527e85afd135ca2b82c1bfe550f8e3716587d06bb8",
+  "categories": {
+    "composable_surfaces": [
+      {
+        "surface": "NetworkSettingsForm",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsForm.kt",
+        "anchor": "fun NetworkSettingsForm(",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "NetworkModeControl",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsForm.kt",
+        "anchor": "fun NetworkModeControl(",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "NetworkPresetControl",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsForm.kt",
+        "anchor": "fun NetworkPresetControl(",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "NetworkIsolationControl",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsForm.kt",
+        "anchor": "fun NetworkIsolationControl(",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "NetworkPreviewRecommendation",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsForm.kt",
+        "anchor": "fun NetworkPreviewRecommendation(",
+        "test_ids": [
+          "ONB-033"
+        ]
+      }
+    ],
+    "settings_controls": [
+      {
+        "surface": "R.string.network_settings_replacement_detail",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsForm.kt",
+        "anchor": "R.string.network_settings_replacement_detail",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.status",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsForm.kt",
+        "anchor": "R.string.status",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_proxy_mode",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsForm.kt",
+        "anchor": "R.string.network_proxy_mode",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_proxy_preset",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsForm.kt",
+        "anchor": "R.string.network_proxy_preset",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_isolation",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsForm.kt",
+        "anchor": "R.string.network_isolation",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_isolation_detail",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsForm.kt",
+        "anchor": "R.string.network_isolation_detail",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_hide_previews",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsForm.kt",
+        "anchor": "R.string.network_hide_previews",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.notification_show_previews",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsForm.kt",
+        "anchor": "R.string.notification_show_previews",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_mode_off",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsForm.kt",
+        "anchor": "R.string.network_mode_off",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_mode_preferred",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsForm.kt",
+        "anchor": "R.string.network_mode_preferred",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_mode_required",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsForm.kt",
+        "anchor": "R.string.network_mode_required",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_mode_off_detail",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsForm.kt",
+        "anchor": "R.string.network_mode_off_detail",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_mode_preferred_detail",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsForm.kt",
+        "anchor": "R.string.network_mode_preferred_detail",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_mode_required_detail",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsForm.kt",
+        "anchor": "R.string.network_mode_required_detail",
+        "test_ids": [
+          "ONB-033"
+        ]
+      }
+    ]
+  },
+  "discovery_exceptions": []
+}

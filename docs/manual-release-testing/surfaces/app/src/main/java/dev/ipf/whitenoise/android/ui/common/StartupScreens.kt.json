@@ -85,6 +85,12 @@
         ]
       },
       {
+        "surface": "Open Network from startup failure",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/common/StartupScreens.kt",
+        "anchor": "R.string.network_settings",
+        "test_ids": ["ONB-033"]
+      },
+      {
         "surface": "R.string.startup_diagnostics_share",
         "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/common/StartupScreens.kt",
         "anchor": "R.string.startup_diagnostics_share",

@@ -17,7 +17,7 @@ class AppUpdateRepository(
         ZapstoreReleaseClient()::fetchLatest,
     private val currentTimeMillis: () -> Long = { System.currentTimeMillis() },
     private val selfUpdateEnabled: Boolean = BuildConfig.SELF_UPDATE_ENABLED,
-    private val automaticNetworkAllowed: () -> Boolean = { automaticUpdateNetworkAllowed(context.applicationContext) },
+    private val automaticNetworkAllowed: suspend () -> Boolean = { automaticUpdateNetworkAllowed(context.applicationContext) },
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
     private val appContext = context.applicationContext

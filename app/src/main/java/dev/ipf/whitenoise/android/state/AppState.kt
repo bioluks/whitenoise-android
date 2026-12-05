@@ -169,7 +169,7 @@ private data class StartupUnreadRefresh(
 class WhiteNoiseAppState private constructor(
     context: Context,
     val draftStore: DraftStore,
-    startPlatformServices: Boolean,
+    private val startPlatformServices: Boolean,
     private val accountIdHexResolver: (suspend (String) -> String?)?,
     internal val profileReader: (suspend (String) -> UserProfileMetadataFfi?)?,
     internal val profileDisplayNameReader: (suspend (String) -> String?)?,
@@ -2701,6 +2701,9 @@ class WhiteNoiseAppState private constructor(
     suspend fun bootstrap() {
         val attempt = accountSession.bootstrapAttempt { bootstrapLocked() }
         val completed = awaitBootstrapAttempt(attempt, bootstrapActionableTimeoutMillis())
+        if (completed && bootstrapCompleted && startPlatformServices) {
+            notificationScope.launch { refreshAppUpdateIfStale(notifyIfNewer = false) }
+        }
         if (!completed) {
             withContext(Dispatchers.Main.immediate) {
                 if (attempt.isActive && phase == AppPhase.Bootstrapping) {
@@ -4679,8 +4682,7 @@ class WhiteNoiseAppState private constructor(
     }
 
     /**
-     * Performs the one-time default delivery setup, falling back to the
-     * persistent connection whenever native push cannot be used or enabled.
+     * Enables local notification rendering without changing any account's transport choice.
      */
     suspend fun enableDefaultNotificationsIfReady(): Boolean {
         if (defaultNotificationsEnableAttempted) return false
@@ -4688,13 +4690,7 @@ class WhiteNoiseAppState private constructor(
         refreshLocalNotificationPermission()
         if (!localNotificationPermissionGranted) return false
         markDefaultNotificationsEnableAttempted()
-        return setNotificationDeliveryMode(
-            if (nativePushCapability().isAvailable) {
-                NotificationDeliveryMode.Fcm
-            } else {
-                NotificationDeliveryMode.Local
-            },
-        )
+        return setLocalNotificationsEnabled(true)
     }
 
     /** The active account's name for [accountIdHex]: its private nickname, else its network display name. */
@@ -5185,9 +5181,7 @@ class WhiteNoiseAppState private constructor(
                 notificationDelivery.notificationBatteryPolicy = policy
             }
             if (BuildConfig.SELF_UPDATE_ENABLED) {
-                // Off-main: sweeping stale APKs touches the cache dir (listFiles + deletes).
                 mutationsScope.launch(Dispatchers.IO) { updates.sweepStaleApks() }
-                notificationScope.launch { refreshAppUpdateIfStale(notifyIfNewer = false) }
             }
             // Off-main: the ConnectivityManager registration + seed query are
             // binder IPCs and this constructor runs on the main thread. Until the

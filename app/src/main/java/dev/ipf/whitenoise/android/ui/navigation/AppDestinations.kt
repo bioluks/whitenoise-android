@@ -21,6 +21,7 @@ internal enum class SettingsDetail {
     CustomEmoji,
     EmojiSets,
     Data,
+    Network,
     ManageStorage,
     Profile,
     AccountKeys,

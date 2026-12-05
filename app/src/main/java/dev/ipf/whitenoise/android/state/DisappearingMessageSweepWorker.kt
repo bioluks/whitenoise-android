@@ -10,6 +10,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.await
 import dev.ipf.marmotkit.AccountSummaryFfi
+import dev.ipf.marmotkit.MarmotInterface
 import dev.ipf.whitenoise.android.BuildConfig
 import dev.ipf.whitenoise.android.WhiteNoiseApplication
 import dev.ipf.whitenoise.android.core.MarmotClient
@@ -43,14 +44,20 @@ internal fun hasSignedInAccount(rows: List<AccountSummaryFfi>): Boolean = rows.a
  * rechecked after waiting. A failed read propagates so WorkManager retries instead of mistaking
  * an unknown account set for an empty one.
  */
-internal suspend fun hasSignedInAccount(app: WhiteNoiseApplication): Boolean {
+internal suspend fun hasSignedInAccount(app: WhiteNoiseApplication): Boolean = readLocalAccounts(app) { hasSignedInAccount(it.listAccounts()) }
+
+/** Inspects local account state without ever starting a native runtime. */
+internal suspend fun <T> readLocalAccounts(
+    app: WhiteNoiseApplication,
+    read: (MarmotInterface) -> T,
+): T {
     return withContext(Dispatchers.IO) {
         MarmotClientRootGate.withLease {
             val existing = app.initializedAppState()?.retentionSweepRuntimeOrNull()
-            if (existing != null) return@withLease hasSignedInAccount(existing.listAccounts())
+            if (existing != null) return@withLease read(existing)
             val temporary = MarmotClient(app.applicationContext).marmot
             try {
-                hasSignedInAccount(temporary.listAccounts())
+                read(temporary)
             } finally {
                 withContext(NonCancellable) { temporary.shutdownAndClose() }
             }

@@ -1,0 +1,123 @@
+{
+  "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsScreen.kt",
+  "legacy_sha256": "355dccf5b36f7d464c28d3527e85afd135ca2b82c1bfe550f8e3716587d06bb8",
+  "categories": {
+    "composable_surfaces": [
+      {
+        "surface": "NetworkSettingsScreen",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsScreen.kt",
+        "anchor": "fun NetworkSettingsScreen(",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "NetworkSaveAction",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsScreen.kt",
+        "anchor": "fun NetworkSaveAction(",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "NetworkLoadState",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsScreen.kt",
+        "anchor": "fun NetworkLoadState(",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "NetworkDiscardDialog",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsScreen.kt",
+        "anchor": "fun NetworkDiscardDialog(",
+        "test_ids": [
+          "ONB-033"
+        ]
+      }
+    ],
+    "settings_controls": [
+      {
+        "surface": "R.string.network_settings",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsScreen.kt",
+        "anchor": "R.string.network_settings",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_settings_saving",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsScreen.kt",
+        "anchor": "R.string.network_settings_saving",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.save",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsScreen.kt",
+        "anchor": "R.string.save",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_settings_load_failed",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsScreen.kt",
+        "anchor": "R.string.network_settings_load_failed",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.retry",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsScreen.kt",
+        "anchor": "R.string.retry",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_settings_replace",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsScreen.kt",
+        "anchor": "R.string.network_settings_replace",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.folder_discard_title",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsScreen.kt",
+        "anchor": "R.string.folder_discard_title",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_settings_discard_detail",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsScreen.kt",
+        "anchor": "R.string.network_settings_discard_detail",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.discard",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsScreen.kt",
+        "anchor": "R.string.discard",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.cancel",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkSettingsScreen.kt",
+        "anchor": "R.string.cancel",
+        "test_ids": [
+          "ONB-033"
+        ]
+      }
+    ]
+  },
+  "discovery_exceptions": []
+}

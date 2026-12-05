@@ -2,7 +2,15 @@ package dev.ipf.whitenoise.android.updates
 
 import android.content.Context
 import android.net.ConnectivityManager
+import dev.ipf.whitenoise.android.WhiteNoiseApplication
+import dev.ipf.whitenoise.android.core.MarmotClient
+import dev.ipf.whitenoise.android.core.network.HostRoute
+import dev.ipf.whitenoise.android.core.network.NetworkPolicyStore
+import dev.ipf.whitenoise.android.core.network.allowsAutomaticEgress
+import dev.ipf.whitenoise.android.state.isSignedInSigningAccount
+import dev.ipf.whitenoise.android.state.readLocalAccounts
 import kotlinx.coroutines.CompletableDeferred
+import java.io.File
 
 /** Shares a single fetch across the worker and lifecycle repositories without creating an unowned scope. */
 internal object AppUpdateAdmission {
@@ -50,7 +58,30 @@ internal object AppUpdateAdmission {
 }
 
 /** Matches the worker's connected constraint and metered Data Saver restriction for every automatic caller. */
-internal fun automaticUpdateNetworkAllowed(context: Context): Boolean {
+internal suspend fun automaticUpdateNetworkAllowed(
+    context: Context,
+    installRoute: () -> HostRoute = { NetworkPolicyStore(context).installIfNeeded() },
+    hasAccount: suspend () -> Boolean = { hasAdmittedUpdateAccount(context) },
+): Boolean {
+    if (!updateConnectivityAllowed(context)) return false
+    return installRoute().allowsAutomaticEgress(hasAccount)
+}
+
+private suspend fun hasAdmittedUpdateAccount(context: Context): Boolean {
+    val app = context as? WhiteNoiseApplication ?: return false
+    // A cold worker may inspect an existing local root, but must not create one just to poll Zapstore.
+    if (!File(app.filesDir, MarmotClient.ROOT_DIRECTORY).isDirectory) return false
+    return readLocalAccounts(app) { runtime ->
+        runtime.listAccounts().any { account ->
+            val isSigning = account.isSignedInSigningAccount() && !account.unlinked
+            isSigning &&
+                !runtime.onboardingRecoveryRequired(account.label) &&
+                runtime.onboardingSnapshot(account.label)?.let { it.ready && !it.cancellationPending } != false
+        }
+    }
+}
+
+private fun updateConnectivityAllowed(context: Context): Boolean {
     val manager = context.getSystemService(ConnectivityManager::class.java) ?: return false
     val restricted =
         manager.isActiveNetworkMetered &&

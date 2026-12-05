@@ -1,0 +1,123 @@
+{
+  "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkTestControl.kt",
+  "legacy_sha256": "355dccf5b36f7d464c28d3527e85afd135ca2b82c1bfe550f8e3716587d06bb8",
+  "categories": {
+    "composable_surfaces": [
+      {
+        "surface": "NetworkTestControl",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkTestControl.kt",
+        "anchor": "fun NetworkTestControl(",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "NetworkFeedback",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkTestControl.kt",
+        "anchor": "fun NetworkFeedback(",
+        "test_ids": [
+          "ONB-033"
+        ]
+      }
+    ],
+    "settings_controls": [
+      {
+        "surface": "R.string.network_testing",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkTestControl.kt",
+        "anchor": "R.string.network_testing",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_test",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkTestControl.kt",
+        "anchor": "R.string.network_test",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_test_detail",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkTestControl.kt",
+        "anchor": "R.string.network_test_detail",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_test_latency",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkTestControl.kt",
+        "anchor": "R.string.network_test_latency",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_test_direct",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkTestControl.kt",
+        "anchor": "R.string.network_test_direct",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_test_tor",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkTestControl.kt",
+        "anchor": "R.string.network_test_tor",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_test_not_tor",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkTestControl.kt",
+        "anchor": "R.string.network_test_not_tor",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_test_unreachable",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkTestControl.kt",
+        "anchor": "R.string.network_test_unreachable",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_test_auth_failed",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkTestControl.kt",
+        "anchor": "R.string.network_test_auth_failed",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_test_connect_failed",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkTestControl.kt",
+        "anchor": "R.string.network_test_connect_failed",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_test_timed_out",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkTestControl.kt",
+        "anchor": "R.string.network_test_timed_out",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_test_invalid_response",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkTestControl.kt",
+        "anchor": "R.string.network_test_invalid_response",
+        "test_ids": [
+          "ONB-033"
+        ]
+      }
+    ]
+  },
+  "discovery_exceptions": []
+}

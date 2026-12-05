@@ -4,7 +4,6 @@ package dev.ipf.whitenoise.android.ui.settings
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -310,12 +309,9 @@ private fun SettingsDetailRoute(
                 onOpenHistoryBackups = { onDetailChange(SettingsDetail.HistoryBackups) },
                 onOpenManageStorage = { onDetailChange(SettingsDetail.ManageStorage) },
             )
+        SettingsDetail.Network -> NetworkSettingsScreen(onBack, { onDetailChange(SettingsDetail.Notifications) })
         SettingsDetail.ManageStorage ->
-            ManageStorageScreen(
-                appState,
-                onBack = onBack,
-                onOpenList = { onOpenItem(SettingsDetail.StoredAttachments, it) },
-            )
+            ManageStorageScreen(appState, onBack = onBack, onOpenList = { onOpenItem(SettingsDetail.StoredAttachments, it) })
         SettingsDetail.StoredAttachments -> ManageStorageScreen(appState, onBack = onBack, openList = arg)
         SettingsDetail.Profile ->
             ProfileEditScreen(
@@ -885,36 +881,6 @@ private fun SettingsProfileRow(
             )
             if (keyExpanded) {
                 SettingsExpandedProfileKey(account.npub)
-            }
-        }
-    }
-}
-
-/** A hub section: one connected, unheaded group of its rows. */
-@Composable
-@Suppress("FunctionNaming")
-internal fun SettingsHubSection(
-    group: SettingsHomeGroup,
-    onOpenDetail: (SettingsDetail) -> Unit,
-) {
-    Column(
-        modifier = Modifier.testTag("settings.section.${group.section.name}"),
-        verticalArrangement = Arrangement.spacedBy(WhiteNoiseSpacing.Related),
-    ) {
-        SettingsGroup {
-            group.rows.forEach { entry ->
-                row(entry.name) { context ->
-                    SettingsLink(
-                        context = context,
-                        title = stringResource(entry.titleRes),
-                        routeKey = entry.detail,
-                        onClick = { onOpenDetail(entry.detail) },
-                        explanation = stringResource(entry.explanationRes),
-                        leading = {
-                            SettingsLeadingIcon(entry.iconRes, testTag = "settings.icon.${entry.iconTag}")
-                        },
-                    )
-                }
             }
         }
     }

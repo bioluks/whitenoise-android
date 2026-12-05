@@ -1,0 +1,57 @@
+{
+  "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkRouteUi.kt",
+  "legacy_sha256": "355dccf5b36f7d464c28d3527e85afd135ca2b82c1bfe550f8e3716587d06bb8",
+  "categories": {
+    "settings_controls": [
+      {
+        "surface": "R.string.network_route_direct",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkRouteUi.kt",
+        "anchor": "R.string.network_route_direct",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_route_pending",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkRouteUi.kt",
+        "anchor": "R.string.network_route_pending",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_route_proxied",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkRouteUi.kt",
+        "anchor": "R.string.network_route_proxied",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_route_degraded",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkRouteUi.kt",
+        "anchor": "R.string.network_route_degraded",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.network_route_blocked",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkRouteUi.kt",
+        "anchor": "R.string.network_route_blocked",
+        "test_ids": [
+          "ONB-033"
+        ]
+      },
+      {
+        "surface": "R.string.relay_list_status_unavailable",
+        "source": "app/src/main/java/dev/ipf/whitenoise/android/ui/settings/NetworkRouteUi.kt",
+        "anchor": "R.string.relay_list_status_unavailable",
+        "test_ids": [
+          "ONB-033"
+        ]
+      }
+    ]
+  },
+  "discovery_exceptions": []
+}

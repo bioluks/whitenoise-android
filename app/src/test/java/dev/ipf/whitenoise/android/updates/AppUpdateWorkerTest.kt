@@ -11,6 +11,7 @@ import androidx.work.WorkerParameters
 import androidx.work.testing.TestListenableWorkerBuilder
 import androidx.work.testing.WorkManagerTestInitHelper
 import dev.ipf.whitenoise.android.BuildConfig
+import dev.ipf.whitenoise.android.core.network.HostRoute
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
@@ -212,6 +213,7 @@ class AppUpdateWorkerTest {
             val manager = appContext.getSystemService(ConnectivityManager::class.java)
             val shadow = shadowOf(manager)
             var fetches = 0
+            var admittedAccount = false
             val repository =
                 AppUpdateRepository(
                     appContext,
@@ -220,6 +222,13 @@ class AppUpdateWorkerTest {
                         null
                     },
                     selfUpdateEnabled = true,
+                    automaticNetworkAllowed = {
+                        automaticUpdateNetworkAllowed(
+                            appContext,
+                            installRoute = { HostRoute(null, hasSavedPolicy = false) },
+                            hasAccount = { admittedAccount },
+                        )
+                    },
                     ioDispatcher = Dispatchers.Unconfined,
                 )
             val worker = buildWorker(repository)
@@ -248,6 +257,10 @@ class AppUpdateWorkerTest {
                     true,
                 ),
             )
+            assertEquals(Result.success(), worker.doWork())
+            assertEquals(null, repository.refreshAutomatically())
+            assertEquals(0, fetches)
+            admittedAccount = true
             assertEquals(Result.success(), worker.doWork())
             assertEquals(1, fetches)
         }
